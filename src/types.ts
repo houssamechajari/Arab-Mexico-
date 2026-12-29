@@ -16,7 +16,7 @@ export interface ServiceItem {
   id: string;
   title: string;
   description: string;
-  iconName: 'Compass' | 'Building2' | 'Plane' | 'UtensilsCrossed' | 'Languages' | 'MessageCircle' | 'Calendar' | 'Car' | 'MapPin';
+  iconName: 'Compass' | 'Building2' | 'Plane' | 'UtensilsCrossed' | 'Utensils' | 'Languages' | 'MessageCircle' | 'Calendar' | 'Car' | 'MapPin' | 'Hotel' | 'Briefcase';
   badge?: string;
 }
 

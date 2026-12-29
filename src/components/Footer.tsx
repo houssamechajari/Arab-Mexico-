@@ -18,6 +18,7 @@ export const Footer: React.FC = () => {
     { name: t.nav.about, href: '#about-service' },
     { name: t.nav.miniGuide, href: '#mini-travel-guide' },
     { name: t.nav.howWeHelp, href: '#how-we-help' },
+    { name: t.nav.partnerships, href: '#partnerships' },
     { name: t.nav.privateAssistance, href: '#private-assistance' },
     { name: t.nav.howItWorks, href: '#how-it-works' },
     { name: t.nav.contact, href: '#contact' },

@@ -6,6 +6,7 @@ export interface TranslationSchema {
     about: string;
     miniGuide: string;
     howWeHelp: string;
+    partnerships: string;
     privateAssistance: string;
     howItWorks: string;
     contact: string;
@@ -107,12 +108,39 @@ export interface TranslationSchema {
     titleEnd: string;
     desc: string;
     askAbout: string;
+    requestAssistance: string;
+    contactUs: string;
+    bottomCtaTitle: string;
+    bottomCtaDesc: string;
     items: Array<{
       id: string;
       title: string;
       description: string;
       badge: string;
+      whatsAppMessage: string;
+      topicKey: string;
     }>;
+  };
+  partnerships: {
+    badge: string;
+    titleStart: string;
+    titleEnd: string;
+    desc: string;
+    partnerCategories: Array<{
+      id: string;
+      badge: string;
+      title: string;
+      description: string;
+      highlights: string[];
+      whatsAppMessage: string;
+    }>;
+    bannerBadge: string;
+    bannerTitle: string;
+    bannerDesc: string;
+    bannerBenefits: string[];
+    ctaRequestAssistance: string;
+    ctaContactUs: string;
+    bannerWhatsAppMessage: string;
   };
   privateAssistance: {
     badge: string;
@@ -190,6 +218,26 @@ export interface TranslationSchema {
     conversationTopics: string;
     prompts: string[];
     disclaimer: string;
+    formTitle: string;
+    formSubtitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    topicLabel: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    submitButton: string;
+    copyMessageButton: string;
+    messageCopied: string;
+    validationError: string;
+    successTitle: string;
+    successDesc: string;
+    openWhatsAppLink: string;
+    topics: Array<{
+      key: string;
+      label: string;
+    }>;
   };
   footer: {
     tagline: string;
@@ -213,7 +261,8 @@ export const translations: Record<Language, TranslationSchema> = {
       home: 'Home',
       about: 'About',
       miniGuide: 'Mexico Mini Travel Guide',
-      howWeHelp: 'How We Can Help',
+      howWeHelp: 'Our Services',
+      partnerships: 'Partnerships',
       privateAssistance: 'Private Assistance',
       howItWorks: 'How It Works',
       contact: 'Contact',
@@ -363,49 +412,145 @@ export const translations: Record<Language, TranslationSchema> = {
       bottomNote: 'Every trip is unique. Contact us directly to discuss your travel dates and receive a personalized proposal.',
     },
     services: {
-      badge: 'Tailored Travel Assistance',
+      badge: 'Our Services',
       titleStart: 'How We ',
       titleEnd: 'Can Help',
-      desc: 'Practical, personalized assistance for Arabic-speaking travelers in Mexico.',
+      desc: 'Practical, personalized travel, dining, hospitality, and corporate assistance for Arabic-speaking visitors in Mexico.',
       askAbout: 'Ask about this on WhatsApp',
+      requestAssistance: 'Request Assistance',
+      contactUs: 'Contact Us',
+      bottomCtaTitle: 'Need tailored assistance for your stay or business visit?',
+      bottomCtaDesc: 'Reach out directly on WhatsApp or send us your requirements through the contact form for a personalized response.',
       items: [
         {
           id: 'local-recommendations',
           title: 'Local Recommendations',
           description: 'Recommendations for places to visit, restaurants, neighborhoods, shopping and local experiences.',
           badge: 'Local Knowledge',
+          whatsAppMessage: 'Hello, I would like to request local recommendations for my trip to Mexico.',
+          topicKey: 'general',
         },
         {
           id: 'personalized-itinerary-guidance',
           title: 'Personalized Itinerary Guidance',
           description: 'Help organizing your days and choosing places that match your interests, schedule and preferences.',
           badge: 'Tailored Support',
+          whatsAppMessage: 'Hello, I would like assistance with personalized itinerary guidance in Mexico.',
+          topicKey: 'general',
+        },
+        {
+          id: 'hotel-reservation-assistance',
+          title: 'Hotel Reservation Assistance',
+          description: 'Hotel recommendations, booking assistance and coordination with hotel partners.',
+          badge: 'Hospitality',
+          whatsAppMessage: 'Hello, I would like to request Hotel Reservation Assistance in Mexico.',
+          topicKey: 'hotel',
+        },
+        {
+          id: 'restaurant-reservations',
+          title: 'Restaurant Reservations',
+          description: 'Restaurant recommendations and reservation assistance, including halal-friendly options when available.',
+          badge: 'Dining Concierge',
+          whatsAppMessage: 'Hello, I would like to request Restaurant Reservation assistance in Mexico (including halal-friendly options if available).',
+          topicKey: 'restaurant',
+        },
+        {
+          id: 'business-dinners-meetings',
+          title: 'Business Dinners & Meetings',
+          description: 'Organizing business dinners, private dining reservations and corporate meeting arrangements.',
+          badge: 'Corporate',
+          whatsAppMessage: 'Hello, I would like to request assistance organizing Business Dinners & Meetings in Mexico.',
+          topicKey: 'business',
         },
         {
           id: 'transportation-guidance',
           title: 'Transportation Guidance',
           description: 'Practical information and guidance about airports, taxis, buses, private transportation and getting around Mexico.',
           badge: 'Transit Advice',
+          whatsAppMessage: 'Hello, I would like to request transportation guidance in Mexico.',
+          topicKey: 'general',
         },
         {
           id: 'arabic-spanish-assistance',
           title: 'Arabic-Spanish Assistance',
           description: 'Communication support between Arabic and Spanish when you need help understanding or communicating locally.',
           badge: 'Language Support',
+          whatsAppMessage: 'Hello, I would like to request Arabic-Spanish communication assistance in Mexico.',
+          topicKey: 'general',
         },
         {
           id: 'halal-friendly-recommendations',
           title: 'Halal-Friendly Recommendations',
           description: 'Recommendations for halal-friendly and Muslim-friendly dining options when available.',
           badge: 'Dining Advice',
+          whatsAppMessage: 'Hello, I would like halal-friendly dining recommendations in Mexico.',
+          topicKey: 'restaurant',
         },
         {
           id: 'whatsapp-travel-support',
           title: 'WhatsApp Travel Support',
           description: 'Direct communication and practical assistance through WhatsApp before and during your visit.',
           badge: 'Direct Chat',
+          whatsAppMessage: 'Hello, I would like to request direct WhatsApp travel support for my visit to Mexico.',
+          topicKey: 'general',
         },
       ],
+    },
+    partnerships: {
+      badge: 'Hotel & Business Partnerships',
+      titleStart: 'Hotel & Business ',
+      titleEnd: 'Partnerships',
+      desc: 'We collaborate with selected hotels, restaurants, and tourism companies across Mexico to welcome and serve Arabic-speaking travelers, families, and corporate delegations.',
+      partnerCategories: [
+        {
+          id: 'hotels-resorts',
+          badge: 'Hospitality Partners',
+          title: 'Hotels & Resorts',
+          description: 'Partner with us to provide Arabic-speaking guests and executives with smoother check-ins, cultural readiness, and direct booking coordination.',
+          highlights: [
+            'Guest preference & arrival coordination',
+            'Arabic-Spanish communication bridge for guests',
+            'Referrals for families, VIP & corporate travelers',
+          ],
+          whatsAppMessage: 'Hello, I represent a hotel/resort and would like to discuss a Hotel Partnership with Arab Mexico Guide.',
+        },
+        {
+          id: 'restaurants-venues',
+          badge: 'Dining & Events',
+          title: 'Restaurants & Venues',
+          description: 'Showcase your restaurant, private dining room, or halal-friendly menu to discerning Arab visitors and corporate groups in Mexico.',
+          highlights: [
+            'Direct table & group reservation coordination',
+            'Private dining & business dinner hosting',
+            'Cultural & dietary hospitality guidance',
+          ],
+          whatsAppMessage: 'Hello, I represent a restaurant/venue and would like to discuss a partnership with Arab Mexico Guide.',
+        },
+        {
+          id: 'tourism-companies',
+          badge: 'Travel Industry',
+          title: 'Tourism Companies',
+          description: 'Join our trusted network of local operators, private transport providers, and cultural experience curators supporting Arabic-speaking visitors.',
+          highlights: [
+            'Reliable client coordination in Arabic & Spanish',
+            'Corporate & delegation logistics support',
+            'Authentic, quality-focused guest experiences',
+          ],
+          whatsAppMessage: 'Hello, I represent a tourism company and would like to explore a business partnership with Arab Mexico Guide.',
+        },
+      ],
+      bannerBadge: 'Strategic Collaboration',
+      bannerTitle: 'Interested in Partnering With Arab Mexico Guide?',
+      bannerDesc: 'Whether you manage a boutique hotel, fine-dining restaurant, corporate venue, or tourism company, we welcome transparent, service-first partnerships tailored to Arabic-speaking guests.',
+      bannerBenefits: [
+        'Direct access to Arabic-speaking travelers',
+        'Bilingual Arabic–Spanish coordination',
+        'Tailored corporate & VIP arrangements',
+        'Long-term professional collaboration',
+      ],
+      ctaRequestAssistance: 'Request Partnership on WhatsApp',
+      ctaContactUs: 'Contact Us',
+      bannerWhatsAppMessage: 'Hello, I would like to discuss a Hotel or Business Partnership with Arab Mexico Guide.',
     },
     privateAssistance: {
       badge: 'Independent In-Person Support',
@@ -474,13 +619,13 @@ export const translations: Record<Language, TranslationSchema> = {
       whatWeHelp: [
         'Local recommendations',
         'Travel planning guidance',
+        'Hotel reservation assistance & partner coordination',
+        'Restaurant reservations & halal-friendly guidance',
+        'Business dinners & corporate meeting arrangements',
         'Transportation information',
-        'Restaurant recommendations',
         'Arabic-Spanish communication',
-        'Local orientation',
-        'Personalized travel support',
-        'WhatsApp assistance',
-        'In-person assistance where available',
+        'Local orientation & personalized support',
+        'WhatsApp & in-person assistance where available',
       ],
       notAgencyTitle: 'Independence',
       notAgencySubtitle: 'What We Do Not Operate As',
@@ -532,12 +677,36 @@ export const translations: Record<Language, TranslationSchema> = {
       chatNow: 'Chat Now on WhatsApp',
       conversationTopics: 'Start a conversation about:',
       prompts: [
-        'General travel assistance',
-        'Private assistance in Oaxaca / Puebla',
-        'Halal dining recommendations',
-        'Transportation & airport advice',
+        'Hotel reservation assistance',
+        'Restaurant reservations & halal options',
+        'Business dinners & meetings',
+        'Hotel & business partnerships',
       ],
-      disclaimer: 'Independent travel assistance • Direct personal communication • No commercial commissions',
+      disclaimer: 'Independent travel assistance • Direct personal communication • Tailored partner coordination',
+      formTitle: 'Send Us an Inquiry',
+      formSubtitle: 'Complete the form below to request travel assistance, reservations, business arrangements, or a partnership discussion.',
+      nameLabel: 'Full Name',
+      namePlaceholder: 'Your name or company name',
+      emailLabel: 'Email Address',
+      emailPlaceholder: 'you@example.com',
+      topicLabel: 'Service or Inquiry Type',
+      messageLabel: 'Message & Details',
+      messagePlaceholder: 'Share your travel dates, city, guest count, dining preferences, or partnership proposal...',
+      submitButton: 'Send Inquiry via WhatsApp',
+      copyMessageButton: 'Copy Inquiry Text',
+      messageCopied: 'Inquiry text copied!',
+      validationError: 'Please enter your name and a short message so we can assist you properly.',
+      successTitle: 'Your inquiry is ready!',
+      successDesc: 'Click below if WhatsApp did not open automatically to send your prepared message directly to Houssame.',
+      openWhatsAppLink: 'Open WhatsApp Message',
+      topics: [
+        { key: 'hotel', label: 'Hotel Reservation Assistance' },
+        { key: 'restaurant', label: 'Restaurant Reservations (incl. Halal-Friendly)' },
+        { key: 'business', label: 'Business Dinners & Corporate Meetings' },
+        { key: 'partnership', label: 'Hotel & Business Partnership' },
+        { key: 'private', label: 'Private In-Person Assistance (Oaxaca / Puebla)' },
+        { key: 'general', label: 'General Travel Assistance' },
+      ],
     },
     footer: {
       tagline: 'Your Arabic Travel Companion in Mexico',
@@ -560,7 +729,8 @@ export const translations: Record<Language, TranslationSchema> = {
       home: 'الرئيسية',
       about: 'عن الخدمة',
       miniGuide: 'الدليل المصغر للمكسيك',
-      howWeHelp: 'كيف نساعدك',
+      howWeHelp: 'خدماتنا',
+      partnerships: 'الشراكات',
       privateAssistance: 'المساعدة الخاصة',
       howItWorks: 'كيف نعمل',
       contact: 'تواصل معنا',
@@ -710,49 +880,145 @@ export const translations: Record<Language, TranslationSchema> = {
       bottomNote: 'كل رحلة لها خصوصيتها. تواصل معنا لمناقشة مواعيد سفرك والحصول على مقترح مخصص لك.',
     },
     services: {
-      badge: 'مساعدة سياحية مخصصة',
+      badge: 'خدماتنا',
       titleStart: 'كيف يمكننا ',
       titleEnd: 'مساعدتك؟',
-      desc: 'مساعدة عملية ومخصصة للمسافرين الناطقين باللغة العربية في المكسيك.',
+      desc: 'مساعدة عملية ومخصصة في السفر والفنادق والمطاعم وتنسيق لقاءات الأعمال للمسافرين الناطقين بالعربية في المكسيك.',
       askAbout: 'استفسر عن هذه الخدمة عبر واتساب',
+      requestAssistance: 'اطلب المساعدة',
+      contactUs: 'تواصل معنا',
+      bottomCtaTitle: 'هل تحتاج إلى مساعدة مخصصة لإقامتك أو رحلة عملك؟',
+      bottomCtaDesc: 'تواصل معنا مباشرة عبر واتساب أو أرسل تفاصيل طلبك عبر نموذج التواصل للحصول على رد مخصص.',
       items: [
         {
           id: 'local-recommendations',
           title: 'توصيات محلية للأماكن والمطاعم',
           description: 'توصيات بأفضل الأماكن للزيارة، والمطاعم، والأحياء، والتسوق، والتجارب المحلية الأصيلة.',
           badge: 'معرفة محلية',
+          whatsAppMessage: 'مرحباً، أرغب في الحصول على توصيات محلية لرحلتي إلى المكسيك.',
+          topicKey: 'general',
         },
         {
           id: 'personalized-itinerary-guidance',
           title: 'توجيه وتنظيم الجداول الشخصية',
           description: 'مساعدتك في تنظيم أيامك واختيار الوجهات التي تتناسب مع اهتماماتك وجدولك وتفضيلاتك.',
           badge: 'دعم مخصص',
+          whatsAppMessage: 'مرحباً، أرغب في المساعدة لتنظيم جدول رحلتي في المكسيك.',
+          topicKey: 'general',
+        },
+        {
+          id: 'hotel-reservation-assistance',
+          title: 'المساعدة في حجز الفنادق',
+          description: 'توصيات بالفنادق المناسبة، والمساعدة في الحجز، والتنسيق المباشر مع الفنادق الشريكة.',
+          badge: 'الضيافة والفنادق',
+          whatsAppMessage: 'مرحباً، أرغب في طلب خدمة المساعدة في حجز الفنادق في المكسيك.',
+          topicKey: 'hotel',
+        },
+        {
+          id: 'restaurant-reservations',
+          title: 'حجوزات المطاعم',
+          description: 'توصيات المطاعم والمساعدة في حجز الطاولات، بما يشمل الخيارات الصديقة للحلال عند توفرها.',
+          badge: 'إرشاد وحجز مطاعم',
+          whatsAppMessage: 'مرحباً، أرغب في المساعدة في حجز المطاعم في المكسيك (بما يشمل الخيارات الصديقة للحلال إن توفرت).',
+          topicKey: 'restaurant',
+        },
+        {
+          id: 'business-dinners-meetings',
+          title: 'عشاءات واجتماعات الأعمال',
+          description: 'تنظيم عشاءات الأعمال، وحجوزات قاعات الطعام الخاصة، وترتيب الاجتماعات المؤسسية للشركات والوفود.',
+          badge: 'الأعمال والشركات',
+          whatsAppMessage: 'مرحباً، أرغب في طلب المساعدة لتنظيم عشاءات أو اجتماعات أعمال في المكسيك.',
+          topicKey: 'business',
         },
         {
           id: 'transportation-guidance',
           title: 'إرشادات التنقل والمواصلات في المكسيك',
           description: 'معلومات عملية وتوجيهات حول المطارات، وسيارات الأجرة، والحافلات، والمواصلات الخاصة للتنقل بأمان.',
           badge: 'نصائح التنقل',
+          whatsAppMessage: 'مرحباً، أرغب في إرشادات حول المواصلات والتنقل في المكسيك.',
+          topicKey: 'general',
         },
         {
           id: 'arabic-spanish-assistance',
           title: 'مساعدة التواصل بين العربية والإسبانية',
           description: 'دعم لغوي مباشر لتسهيل التفاهم مع السكان المحليين والفنادق والخدمات بدون حواجز لغوية.',
           badge: 'دعم لغوي',
+          whatsAppMessage: 'مرحباً، أرغب في مساعدة التواصل بين العربية والإسبانية في المكسيك.',
+          topicKey: 'general',
         },
         {
           id: 'halal-friendly-recommendations',
           title: 'توصيات المطاعم المناسبة والحلال',
           description: 'ترشيحات لأفضل خيارات الطعام الصديقة للمسلمين والأطعمة الحلال والخيارات البحرية والنباتية.',
           badge: 'إرشاد غذائي',
+          whatsAppMessage: 'مرحباً، أرغب في توصيات المطاعم الحلال والمناسبة للمسلمين في المكسيك.',
+          topicKey: 'restaurant',
         },
         {
           id: 'whatsapp-travel-support',
           title: 'دعم ومساعدة مباشرة عبر واتساب',
           description: 'تواصل مباشر ومساعدة فورية عبر تطبيق واتساب للإجابة عن استفساراتك قبل وخلال الرحلة.',
           badge: 'محادثة مباشرة',
+          whatsAppMessage: 'مرحباً، أرغب في الحصول على دعم سياحي مباشر عبر واتساب خلال زيارتي للمكسيك.',
+          topicKey: 'general',
         },
       ],
+    },
+    partnerships: {
+      badge: 'شراكات الفنادق والأعمال',
+      titleStart: 'شراكات الفنادق ',
+      titleEnd: 'وقطاع الأعمال',
+      desc: 'نتعاون مع نخبة من الفنادق والمطاعم وشركات السياحة في المكسيك لاستقبال وخدمة المسافرين العرب والعائلات ووفود الأعمال بأعلى مستويات الراحة والاحترافية.',
+      partnerCategories: [
+        {
+          id: 'hotels-resorts',
+          badge: 'شركاء الضيافة',
+          title: 'الفنادق والمنتجعات',
+          description: 'تعاون معنا لتوفير تجربة إقامة سلسة ومريحة للضيوف والمسؤولين العرب، مع جاهزية ثقافية وتنسيق مباشر للحجوزات.',
+          highlights: [
+            'تنسيق تفضيلات الضيوف وإجراءات الوصول',
+            'جسر تواصل بين العربية والإسبانية للنزلاء',
+            'إحالات للعائلات وكبار الشخصيات ورجال الأعمال',
+          ],
+          whatsAppMessage: 'مرحباً، أمثل فندقاً أو منتجعاً وأود مناقشة شراكة مع دليل المكسيك للعرب.',
+        },
+        {
+          id: 'restaurants-venues',
+          badge: 'المطاعم والفعاليات',
+          title: 'المطاعم والقاعات الخاصة',
+          description: 'قدّم مطعمك أو قاعة الطعام الخاصة أو خياراتك الحلال للزوار العرب ومجموعات الأعمال الباحثين عن تجارب ضيافة راقية في المكسيك.',
+          highlights: [
+            'تنسيق مباشر لحجوزات الطاولات والمجموعات',
+            'استضافة قاعات الطعام الخاصة وعشاءات الأعمال',
+            'إرشاد ضيافة يراعي الثقافة والمتطلبات الغذائية',
+          ],
+          whatsAppMessage: 'مرحباً، أمثل مطعماً أو قاعة مناسبات وأود مناقشة شراكة مع دليل المكسيك للعرب.',
+        },
+        {
+          id: 'tourism-companies',
+          badge: 'قطاع السياحة',
+          title: 'شركات السياحة والخدمات',
+          description: 'انضم إلى شبكتنا الموثوقة من مشغلي الرحلات، وشركات النقل الخاص، ومقدمي التجارب الثقافية لخدمة المسافرين الناطقين بالعربية.',
+          highlights: [
+            'تنسيق موثوق مع العملاء بالعربية والإسبانية',
+            'دعم لوجستي لوفود الشركات والمجموعات',
+            'تجارب أصيلة تركز على الجودة والاحترافية',
+          ],
+          whatsAppMessage: 'مرحباً، أمثل شركة سياحية وأرغب في بحث سبل التعاون والشراكة مع دليل المكسيك للعرب.',
+        },
+      ],
+      bannerBadge: 'تعاون استراتيجي',
+      bannerTitle: 'هل ترغب في بناء شراكة مع دليل المكسيك للعرب؟',
+      bannerDesc: 'سواء كنت تدير فندقاً راقياً، أو مطعماً متميزاً، أو قاعة اجتماعات، أو شركة سياحة، نرحب بالشراكات الشفافة التي تضع جودة خدمة الضيف العربي في المقام الأول.',
+      bannerBenefits: [
+        'وصول مباشر إلى المسافرين العرب',
+        'تنسيق ثنائي اللغة (عربي – إسباني)',
+        'ترتيبات مخصصة للشركات وكبار الشخصيات',
+        'تعاون مهني مستدام وطويل الأمد',
+      ],
+      ctaRequestAssistance: 'اطلب شراكة عبر واتساب',
+      ctaContactUs: 'تواصل معنا',
+      bannerWhatsAppMessage: 'مرحباً، أود مناقشة شراكة فندقية أو تجارية مع دليل المكسيك للعرب.',
     },
     privateAssistance: {
       badge: 'مرافقة ومساعدة شخصية مستقلة',
@@ -821,12 +1087,12 @@ export const translations: Record<Language, TranslationSchema> = {
       whatWeHelp: [
         'توصيات محلية للأماكن والمزارات',
         'توجيه وإرشادات تخطيط الرحلات',
+        'المساعدة في حجز الفنادق والتنسيق مع الشركاء',
+        'حجوزات المطاعم وخيارات الطعام الحلال',
+        'تنظيم عشاءات واجتماعات الأعمال للشركات',
         'معلومات ونصائح المواصلات',
-        'توصيات المطاعم المناسبة',
         'التواصل بين اللغتين العربية والإسبانية',
-        'توجيه واستكشاف ميداني',
-        'دعم ومرافقة شخصية مخصصة',
-        'مساعدة مستمرة عبر واتساب',
+        'توجيه واستكشاف ميداني ومساعدة عبر واتساب',
         'مرافقة شخصية عند التواجد في مدن معينة',
       ],
       notAgencyTitle: 'الاستقلالية',
@@ -879,12 +1145,36 @@ export const translations: Record<Language, TranslationSchema> = {
       chatNow: 'تحدث الآن عبر واتساب',
       conversationTopics: 'ابدأ محادثتك حول:',
       prompts: [
-        'مساعدة سياحية عامة',
-        'مرافقة خاصة في واهاكا أو بويبلا',
-        'توصيات المطاعم المناسبة والحلال',
-        'نصائح المواصلات والمطارات',
+        'المساعدة في حجز الفنادق',
+        'حجز المطاعم والخيارات الحلال',
+        'عشاءات واجتماعات الأعمال',
+        'شراكات الفنادق والأعمال',
       ],
-      disclaimer: 'مساعدة سياحية مستقلة • تواصل شخصي مباشر • بدون أي عمولات تجارية',
+      disclaimer: 'مساعدة سياحية مستقلة • تواصل شخصي مباشر • تنسيق احترافي مع الشركاء',
+      formTitle: 'أرسل استفسارك',
+      formSubtitle: 'املأ النموذج أدناه لطلب المساعدة السياحية، أو الحجوزات، أو ترتيبات الأعمال، أو مناقشة شراكة جديدة.',
+      nameLabel: 'الاسم الكامل',
+      namePlaceholder: 'اسمك أو اسم الشركة / الفندق',
+      emailLabel: 'البريد الإلكتروني',
+      emailPlaceholder: 'you@example.com',
+      topicLabel: 'نوع الخدمة أو الاستفسار',
+      messageLabel: 'الرسالة والتفاصيل',
+      messagePlaceholder: 'شاركنا مواعيد سفرك، المدينة، عدد الضيوف، تفضيلات المطاعم أو تفاصيل الشراكة...',
+      submitButton: 'إرسال الطلب عبر واتساب',
+      copyMessageButton: 'نسخ نص الاستفسار',
+      messageCopied: 'تم نسخ نص الاستفسار!',
+      validationError: 'يرجى إدخال اسمك ورسالة قصيرة لنتمكن من مساعدتك بالشكل المناسب.',
+      successTitle: 'طلبك جاهز للإرسال!',
+      successDesc: 'اضغط أدناه إذا لم يفتح واتساب تلقائياً لإرسال رسالتك المجهزة مباشرة إلى حسام.',
+      openWhatsAppLink: 'فتح رسالة واتساب',
+      topics: [
+        { key: 'hotel', label: 'المساعدة في حجز الفنادق' },
+        { key: 'restaurant', label: 'حجوزات المطاعم (تشمل خيارات حلال)' },
+        { key: 'business', label: 'عشاءات واجتماعات الأعمال' },
+        { key: 'partnership', label: 'شراكة فنادق أو أعمال' },
+        { key: 'private', label: 'مرافقة شخصية خاصة (واهاكا / بويبلا)' },
+        { key: 'general', label: 'مساعدة سياحية عامة' },
+      ],
     },
     footer: {
       tagline: 'رفيقك ومساعدك العربي في المكسيك',
@@ -907,7 +1197,8 @@ export const translations: Record<Language, TranslationSchema> = {
       home: 'Inicio',
       about: 'Nosotros',
       miniGuide: 'Mexico Mini Travel Guide',
-      howWeHelp: 'Cómo Ayudamos',
+      howWeHelp: 'Servicios',
+      partnerships: 'Alianzas',
       privateAssistance: 'Asistencia Privada',
       howItWorks: 'Cómo Funciona',
       contact: 'Contacto',
@@ -1057,49 +1348,145 @@ export const translations: Record<Language, TranslationSchema> = {
       bottomNote: 'Cada viaje es único. Contáctanos directamente para comentar tus fechas y recibir una propuesta personalizada.',
     },
     services: {
-      badge: 'Asistencia de Viaje Personalizada',
+      badge: 'Nuestros Servicios',
       titleStart: 'Cómo Podemos ',
       titleEnd: 'Ayudarte',
-      desc: 'Asistencia práctica y personalizada para visitantes de habla árabe en México.',
+      desc: 'Asistencia práctica y personalizada de viaje, hospitalidad, gastronomía y reuniones ejecutivas para visitantes de habla árabe en México.',
       askAbout: 'Preguntar sobre esto en WhatsApp',
+      requestAssistance: 'Solicitar Asistencia',
+      contactUs: 'Contáctanos',
+      bottomCtaTitle: '¿Necesitas asistencia personalizada para tu viaje o visita de negocios?',
+      bottomCtaDesc: 'Escríbenos directamente por WhatsApp o envía tus requerimientos en el formulario de contacto para recibir una respuesta personalizada.',
       items: [
         {
           id: 'local-recommendations',
           title: 'Recomendaciones Locales',
           description: 'Sugerencias de lugares para visitar, restaurantes, barrios, compras y experiencias culturales auténticas.',
           badge: 'Conocimiento Local',
+          whatsAppMessage: 'Hola, me gustaría solicitar recomendaciones locales para mi viaje a México.',
+          topicKey: 'general',
         },
         {
           id: 'personalized-itinerary-guidance',
           title: 'Orientación de Itinerarios a Medida',
           description: 'Apoyo para organizar tus días y elegir lugares que se adapten a tus intereses, horarios y preferencias.',
           badge: 'Soporte Personalizado',
+          whatsAppMessage: 'Hola, me gustaría recibir orientación para un itinerario personalizado en México.',
+          topicKey: 'general',
+        },
+        {
+          id: 'hotel-reservation-assistance',
+          title: 'Asistencia en Reservas de Hotel',
+          description: 'Recomendaciones de hoteles, asistencia en reservas y coordinación con hoteles aliados.',
+          badge: 'Hospitalidad',
+          whatsAppMessage: 'Hola, me gustaría solicitar Asistencia en Reservas de Hotel en México.',
+          topicKey: 'hotel',
+        },
+        {
+          id: 'restaurant-reservations',
+          title: 'Reservas de Restaurantes',
+          description: 'Recomendaciones gastronómicas y asistencia para reservar, incluyendo opciones halal-friendly cuando estén disponibles.',
+          badge: 'Conserjería Gastronómica',
+          whatsAppMessage: 'Hola, me gustaría solicitar asistencia con Reservas de Restaurantes en México (incluyendo opciones halal-friendly cuando estén disponibles).',
+          topicKey: 'restaurant',
+        },
+        {
+          id: 'business-dinners-meetings',
+          title: 'Cenas y Reuniones de Negocios',
+          description: 'Organización de cenas ejecutivas, reservas en salones privados y coordinación de reuniones corporativas.',
+          badge: 'Corporativo',
+          whatsAppMessage: 'Hola, me gustaría solicitar asistencia para organizar Cenas y Reuniones de Negocios en México.',
+          topicKey: 'business',
         },
         {
           id: 'transportation-guidance',
           title: 'Orientación de Transporte',
           description: 'Información práctica y consejos sobre aeropuertos, taxis, autobuses y transporte privado para moverte con seguridad.',
           badge: 'Consejos de Traslado',
+          whatsAppMessage: 'Hola, me gustaría solicitar orientación de transporte en México.',
+          topicKey: 'general',
         },
         {
           id: 'arabic-spanish-assistance',
           title: 'Asistencia Árabe-Español',
           description: 'Soporte de comunicación entre el árabe y el español cuando necesites entender o comunicarte localmente sin barreras.',
           badge: 'Soporte de Idioma',
+          whatsAppMessage: 'Hola, me gustaría solicitar asistencia de comunicación árabe-español en México.',
+          topicKey: 'general',
         },
         {
           id: 'halal-friendly-recommendations',
           title: 'Recomendaciones Halal-Friendly',
           description: 'Opciones de comida aptas para musulmanes, restaurantes halal, alternativas vegetarianas y de mariscos.',
           badge: 'Guía Gastronómica',
+          whatsAppMessage: 'Hola, me gustaría recibir recomendaciones de restaurantes halal-friendly en México.',
+          topicKey: 'restaurant',
         },
         {
           id: 'whatsapp-travel-support',
           title: 'Soporte de Viaje por WhatsApp',
           description: 'Comunicación directa y asistencia práctica a través de WhatsApp antes y durante tu estancia.',
           badge: 'Chat Directo',
+          whatsAppMessage: 'Hola, me gustaría solicitar soporte de viaje por WhatsApp durante mi visita a México.',
+          topicKey: 'general',
         },
       ],
+    },
+    partnerships: {
+      badge: 'Alianzas Hoteleras y Comerciales',
+      titleStart: 'Alianzas con Hoteles y ',
+      titleEnd: 'Empresas',
+      desc: 'Colaboramos con hoteles, restaurantes y empresas turísticas en México para recibir y atender con excelencia a viajeros árabes, familias y delegaciones corporativas.',
+      partnerCategories: [
+        {
+          id: 'hotels-resorts',
+          badge: 'Aliados Hoteleros',
+          title: 'Hoteles y Resorts',
+          description: 'Asóciate con nosotros para brindar a huéspedes y ejecutivos de habla árabe llegadas más fluidas, preparación cultural y coordinación directa de reservas.',
+          highlights: [
+            'Coordinación de preferencias y llegadas',
+            'Puente de comunicación árabe-español para huéspedes',
+            'Referidos de familias, viajeros VIP y corporativos',
+          ],
+          whatsAppMessage: 'Hola, represento a un hotel/resort y me gustaría conversar sobre una alianza hotelera con Arab Mexico Guide.',
+        },
+        {
+          id: 'restaurants-venues',
+          badge: 'Gastronomía y Eventos',
+          title: 'Restaurantes y Salones Privados',
+          description: 'Presenta tu restaurante, salón privado u opciones halal-friendly a visitantes árabes y grupos corporativos en México.',
+          highlights: [
+            'Coordinación directa de reservas y grupos',
+            'Organización de comedores privados y cenas de negocios',
+            'Asesoría de hospitalidad cultural y gastronómica',
+          ],
+          whatsAppMessage: 'Hola, represento a un restaurante o espacio de eventos y deseo conversar sobre una alianza con Arab Mexico Guide.',
+        },
+        {
+          id: 'tourism-companies',
+          badge: 'Sector Turístico',
+          title: 'Empresas de Turismo',
+          description: 'Únete a nuestra red confiable de operadores locales, transporte privado y experiencias culturales para atender a visitantes de habla árabe.',
+          highlights: [
+            'Coordinación bilingüe confiable árabe-español',
+            'Apoyo logístico para delegaciones y empresas',
+            'Experiencias auténticas enfocadas en calidad',
+          ],
+          whatsAppMessage: 'Hola, represento a una empresa turística y me gustaría explorar una alianza comercial con Arab Mexico Guide.',
+        },
+      ],
+      bannerBadge: 'Colaboración Estratégica',
+      bannerTitle: '¿Te interesa asociarte con Arab Mexico Guide?',
+      bannerDesc: 'Ya sea que administres un hotel boutique, un restaurante de alta cocina, un espacio corporativo o una empresa turística, impulsamos alianzas transparentes centradas en la excelencia.',
+      bannerBenefits: [
+        'Acceso directo a viajeros de habla árabe',
+        'Coordinación bilingüe árabe–español',
+        'Atención ejecutiva y arreglos VIP a medida',
+        'Colaboración profesional a largo plazo',
+      ],
+      ctaRequestAssistance: 'Solicitar Alianza por WhatsApp',
+      ctaContactUs: 'Contáctanos',
+      bannerWhatsAppMessage: 'Hola, me gustaría conversar sobre una Alianza Hotelera o Comercial con Arab Mexico Guide.',
     },
     privateAssistance: {
       badge: 'Acompañamiento Presencial Independiente',
@@ -1168,12 +1555,12 @@ export const translations: Record<Language, TranslationSchema> = {
       whatWeHelp: [
         'Recomendaciones locales',
         'Orientación para planificar tu viaje',
+        'Asistencia en reservas de hotel y coordinación con aliados',
+        'Reservas de restaurantes y opciones halal-friendly',
+        'Cenas y reuniones de negocios corporativas',
         'Información sobre transporte',
-        'Recomendaciones de restaurantes',
         'Comunicación árabe-español',
-        'Orientación local en destino',
-        'Apoyo de viaje personalizado',
-        'Asistencia por WhatsApp',
+        'Orientación local y asistencia por WhatsApp',
         'Acompañamiento presencial donde esté disponible',
       ],
       notAgencyTitle: 'Independencia',
@@ -1226,12 +1613,36 @@ export const translations: Record<Language, TranslationSchema> = {
       chatNow: 'Chatear Ahora por WhatsApp',
       conversationTopics: 'Inicia una conversación sobre:',
       prompts: [
-        'Asistencia general de viaje',
-        'Asistencia privada en Oaxaca / Puebla',
-        'Recomendaciones de comida halal',
-        'Consejos de transporte y aeropuertos',
+        'Asistencia en reservas de hotel',
+        'Reservas de restaurantes y opciones halal',
+        'Cenas y reuniones de negocios',
+        'Alianzas hoteleras y comerciales',
       ],
-      disclaimer: 'Asistencia de viaje independiente • Comunicación personal directa • Sin comisiones comerciales',
+      disclaimer: 'Asistencia de viaje independiente • Comunicación personal directa • Coordinación profesional con aliados',
+      formTitle: 'Envíanos tu Consulta',
+      formSubtitle: 'Completa el formulario para solicitar asistencia de viaje, reservas, reuniones de negocios o una alianza comercial.',
+      nameLabel: 'Nombre Completo',
+      namePlaceholder: 'Tu nombre o nombre de tu empresa',
+      emailLabel: 'Correo Electrónico',
+      emailPlaceholder: 'tu@ejemplo.com',
+      topicLabel: 'Tipo de Servicio o Consulta',
+      messageLabel: 'Mensaje y Detalles',
+      messagePlaceholder: 'Comparte fechas de viaje, ciudad, número de personas, preferencias gastronómicas o propuesta de alianza...',
+      submitButton: 'Enviar Consulta por WhatsApp',
+      copyMessageButton: 'Copiar Texto de Consulta',
+      messageCopied: '¡Texto copiado!',
+      validationError: 'Por favor ingresa tu nombre y un breve mensaje para poder ayudarte mejor.',
+      successTitle: '¡Tu consulta está lista!',
+      successDesc: 'Haz clic abajo si WhatsApp no se abrió automáticamente para enviar tu mensaje preparado directamente a Houssame.',
+      openWhatsAppLink: 'Abrir Mensaje en WhatsApp',
+      topics: [
+        { key: 'hotel', label: 'Asistencia en Reservas de Hotel' },
+        { key: 'restaurant', label: 'Reservas de Restaurantes (incl. Halal-Friendly)' },
+        { key: 'business', label: 'Cenas y Reuniones de Negocios' },
+        { key: 'partnership', label: 'Alianza Hotelera o Comercial' },
+        { key: 'private', label: 'Asistencia Privada en Persona (Oaxaca / Puebla)' },
+        { key: 'general', label: 'Asistencia General de Viaje' },
+      ],
     },
     footer: {
       tagline: 'Tu Acompañante de Viaje en México',

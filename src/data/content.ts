@@ -4,7 +4,8 @@ export const NAV_ITEMS: NavItem[] = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about-service' },
   { name: 'Mexico Mini Travel Guide', href: '#mini-travel-guide' },
-  { name: 'How We Can Help', href: '#how-we-help' },
+  { name: 'Our Services', href: '#how-we-help' },
+  { name: 'Partnerships', href: '#partnerships' },
   { name: 'Private Assistance', href: '#private-assistance' },
   { name: 'How It Works', href: '#how-it-works' },
   { name: 'Contact', href: '#contact' },
@@ -67,6 +68,27 @@ export const SERVICES: ServiceItem[] = [
     description: 'Help organizing your days and choosing places that match your interests, schedule and preferences.',
     iconName: 'Calendar',
     badge: 'Tailored Support',
+  },
+  {
+    id: 'hotel-reservation-assistance',
+    title: 'Hotel Reservation Assistance',
+    description: 'Hotel recommendations, booking assistance and coordination with hotel partners.',
+    iconName: 'Hotel',
+    badge: 'Hospitality',
+  },
+  {
+    id: 'restaurant-reservations',
+    title: 'Restaurant Reservations',
+    description: 'Restaurant recommendations and reservation assistance, including halal-friendly options when available.',
+    iconName: 'Utensils',
+    badge: 'Dining Concierge',
+  },
+  {
+    id: 'business-dinners-meetings',
+    title: 'Business Dinners & Meetings',
+    description: 'Organizing business dinners, private dining reservations and corporate meeting arrangements.',
+    iconName: 'Briefcase',
+    badge: 'Corporate',
   },
   {
     id: 'transportation-guidance',
@@ -140,10 +162,13 @@ export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
 export const ARABIC_SERVICES: ArabicServiceItem[] = [
   { id: 'ar-1', title: 'توصيات محلية للأماكن والمطاعم', iconName: 'Compass' },
   { id: 'ar-2', title: 'توجيه وتنظيم الجداول الشخصية', iconName: 'Calendar' },
-  { id: 'ar-3', title: 'إرشادات التنقل والمواصلات في المكسيك', iconName: 'Plane' },
-  { id: 'ar-4', title: 'مساعدة التواصل بين العربية والإسبانية', iconName: 'Languages' },
-  { id: 'ar-5', title: 'توصيات المطاعم المناسبة والحلال', iconName: 'UtensilsCrossed' },
-  { id: 'ar-6', title: 'دعم ومساعدة مباشرة عبر واتساب', iconName: 'MessageCircle' },
+  { id: 'ar-3', title: 'المساعدة في حجز الفنادق والتنسيق مع الشركاء', iconName: 'Hotel' },
+  { id: 'ar-4', title: 'حجوزات المطاعم وخيارات الطعام الحلال', iconName: 'Utensils' },
+  { id: 'ar-5', title: 'تنظيم عشاءات واجتماعات الأعمال للشركات', iconName: 'Briefcase' },
+  { id: 'ar-6', title: 'إرشادات التنقل والمواصلات في المكسيك', iconName: 'Plane' },
+  { id: 'ar-7', title: 'مساعدة التواصل بين العربية والإسبانية', iconName: 'Languages' },
+  { id: 'ar-8', title: 'توصيات المطاعم المناسبة والحلال', iconName: 'UtensilsCrossed' },
+  { id: 'ar-9', title: 'دعم ومساعدة مباشرة عبر واتساب', iconName: 'MessageCircle' },
 ];
 
 export const FOUNDER_INFO = {

@@ -18,6 +18,7 @@ export const Navbar: React.FC = () => {
     { name: t.nav.about, href: '#about-service', id: 'about-service' },
     { name: t.nav.miniGuide, href: '#mini-travel-guide', id: 'mini-travel-guide' },
     { name: t.nav.howWeHelp, href: '#how-we-help', id: 'how-we-help' },
+    { name: t.nav.partnerships, href: '#partnerships', id: 'partnerships' },
     { name: t.nav.privateAssistance, href: '#private-assistance', id: 'private-assistance' },
     { name: t.nav.howItWorks, href: '#how-it-works', id: 'how-it-works' },
     { name: t.nav.contact, href: '#contact', id: 'contact' },
@@ -32,7 +33,7 @@ export const Navbar: React.FC = () => {
       }
 
       // Detect active section
-      const sections = ['home', 'about-service', 'mini-travel-guide', 'how-we-help', 'private-assistance', 'how-it-works', 'about', 'contact'];
+      const sections = ['home', 'about-service', 'mini-travel-guide', 'how-we-help', 'partnerships', 'private-assistance', 'how-it-works', 'about', 'contact'];
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -75,7 +76,7 @@ export const Navbar: React.FC = () => {
           : 'bg-emerald-950/90 backdrop-blur-md border-b border-amber-400/20 py-3 sm:py-3.5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-2">
           {/* Logo & Brand Identity */}
           <a
@@ -86,18 +87,18 @@ export const Navbar: React.FC = () => {
           >
             <Logo size="md" variant="dark" />
             <div className="flex flex-col text-left">
-              <span className="text-sm sm:text-base xl:text-lg font-bold tracking-tight leading-tight">
+              <span className="text-sm sm:text-base xl:text-lg font-bold tracking-tight leading-tight whitespace-nowrap">
                 <span className="text-amber-300 group-hover:text-amber-200 transition-colors">Arab Mexico </span>
                 <span className="text-emerald-400 group-hover:text-emerald-300 transition-colors">Guide</span>
               </span>
-              <span className="text-[10px] sm:text-[11px] text-emerald-300 font-semibold tracking-wide hidden md:block">
+              <span className="text-[10px] sm:text-[11px] text-emerald-300 font-semibold tracking-wide hidden md:block xl:hidden 2xl:block whitespace-nowrap">
                 {t.nav.tagline}
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main Navigation">
+          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1" aria-label="Main Navigation">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
 
@@ -107,7 +108,7 @@ export const Navbar: React.FC = () => {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
                   id={`nav-link-${item.id}`}
-                  className={`px-2 xl:px-2.5 py-1.5 text-xs xl:text-[13px] font-medium rounded-full transition-all duration-200 whitespace-nowrap ${
+                  className={`px-2 2xl:px-2.5 py-1.5 text-xs 2xl:text-[13px] font-medium rounded-full transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? 'text-white bg-emerald-800/90 font-semibold shadow-xs ring-1 ring-amber-400/40'
                       : 'text-stone-200 hover:text-amber-300 hover:bg-emerald-900/60'
@@ -120,7 +121,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right Action Elements: Language Toggle Switch & WhatsApp CTA */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* Desktop / Tablet Language Toggle Switch */}
             <div className="hidden sm:block">
               <LanguageToggle variant="navbar-desktop" />
@@ -132,11 +133,11 @@ export const Navbar: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               id="header-whatsapp-cta"
-              className="hidden md:inline-flex items-center gap-2 px-3 xl:px-4 py-1.5 xl:py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold text-xs xl:text-sm shadow-md ring-1 ring-amber-400/40 hover:ring-amber-400 transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 whitespace-nowrap"
+              className="hidden md:inline-flex items-center gap-1.5 2xl:gap-2 px-3 2xl:px-4 py-1.5 xl:py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold text-xs 2xl:text-sm shadow-md ring-1 ring-amber-400/40 hover:ring-amber-400 transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 transition-transform group-hover:scale-110" />
-              <span className="hidden xl:inline">{t.nav.contactWhatsApp}</span>
-              <span className="xl:hidden">WhatsApp</span>
+              <span className="hidden 2xl:inline">{t.nav.contactWhatsApp}</span>
+              <span className="2xl:hidden">WhatsApp</span>
               <ArrowUpRight className={`w-3.5 h-3.5 text-amber-300 transition-transform ${isRtl ? 'rotate-[-90deg]' : 'group-hover:translate-x-0.5 group-hover:-translate-y-0.5'}`} />
             </a>
 
@@ -161,7 +162,7 @@ export const Navbar: React.FC = () => {
               type="button"
               id="mobile-menu-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 rounded-xl text-stone-200 hover:text-white hover:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-amber-400 lg:hidden"
+              className="p-1.5 sm:p-2 rounded-xl text-stone-200 hover:text-white hover:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-amber-400 xl:hidden"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
@@ -175,7 +176,7 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div
           id="mobile-menu-dropdown"
-          className="lg:hidden bg-emerald-950 border-b border-amber-400/30 shadow-2xl transition-all duration-200 px-4 pt-3 pb-6 text-white"
+          className="xl:hidden bg-emerald-950 border-b border-amber-400/30 shadow-2xl transition-all duration-200 px-4 pt-3 pb-6 text-white"
         >
           {/* Language Switcher inside Mobile Menu */}
           <div className="py-2 mb-2 border-b border-emerald-900">

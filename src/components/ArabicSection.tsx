@@ -2,6 +2,10 @@ import React from 'react';
 import { ARABIC_SERVICES } from '../data/content';
 import {
   Compass,
+  Calendar,
+  Hotel,
+  Utensils,
+  Briefcase,
   Building2,
   Plane,
   UtensilsCrossed,
@@ -14,6 +18,10 @@ import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '../utils/whatsapp';
 
 const arabicIconMap: Record<string, React.ElementType> = {
   Compass: Compass,
+  Calendar: Calendar,
+  Hotel: Hotel,
+  Utensils: Utensils,
+  Briefcase: Briefcase,
   Building2: Building2,
   Plane: Plane,
   UtensilsCrossed: UtensilsCrossed,
